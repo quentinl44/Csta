@@ -1,0 +1,26 @@
+name: Build CSTA exe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Télécharger le code
+      uses: actions/checkout@v4
+
+    - name: Installer .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Compiler
+      run: dotnet publish -c Release -r win-x64 --self-contained true
+
+    - name: Récupérer le EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: CSTA-exe
+        path: ./bin/Release/net8.0-windows/win-x64/publish/
